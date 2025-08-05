@@ -1,0 +1,11 @@
+<section [formGroup]="form">
+    <quill-editor [formControlName]="'contenido'" [maxLength]="10" [required]="true"></quill-editor><!-- <quill-editor ></quill-editor> -->
+    @if (form.get('contenido')?.errors) {
+        <p>Contenido no válido</p>
+    }
+    <div>
+        <p>Contenido del editor:</p>
+        <div [innerHTML]="form.get('contenido')?.value"></div>
+        <button >Guardar</button>
+    </div>
+</section>
