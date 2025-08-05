@@ -1,11 +1,10 @@
 import { Component } from '@angular/core';
 
 @Component({
-  selector: 'app-prueba-texto',
-  standalone: true,
-  imports: [],
-  templateUrl: './prueba-texto.component.html',
-  styleUrl: './prueba-texto.component.css',
+    selector: 'app-prueba-texto',
+    imports: [],
+    templateUrl: './prueba-texto.component.html',
+    styleUrl: './prueba-texto.component.css'
 })
 export class PruebaTextoComponent {
   text: string =
