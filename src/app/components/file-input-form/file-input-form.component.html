@@ -1,0 +1,42 @@
+<section class="app-input-file-form">
+  <div class="app-input-file-form__input" (dragover)="allowDrop($event)" (drop)="onDrop($event)">
+    @if (preview === '') {
+    <div class="app-input-file-form__input__dropzone" (click)="fileInput.click()">
+      <input type="file" #fileInput [attr.accept]="acceptType === 'image'||'icon' ? 'image/*' : 'video/*'"
+        multiple="null" (change)="onFileSelected($event)" />
+
+      <div class="app-input-file-form__input__dropzone__placeholder">
+        <img src="assets/icons/image-grey.svg" />
+        <p>{{message}}</p>
+      </div>
+    </div>
+    }
+    <!-- prettier-ignore -->
+    @if (preview != '') {
+    <div class="app-input-file-form__input__preview-single">
+      <div class="app-input-file-form__input__preview-single__preview-wrapper" [ngClass]="{
+          'app-input-file-form__input__preview-single__preview-wrapper--icon': acceptType === 'icon',
+        }">
+        <!-- prettier-ignore -->
+        @if (acceptType === 'image') {
+        <img [src]="preview" />
+        }
+        <!-- prettier-ignore -->
+        @if (acceptType === 'icon') {
+        <img [src]="preview" />
+        }
+        <!-- prettier-ignore -->
+        @if (acceptType === 'video') {
+        <video [src]="preview" controls></video>
+        }
+        <!-- prettier-ignore -->
+        @if (preview != '') {
+        <button mat-mini-fab type="button" (click)="removeFile()">
+          <mat-icon>close</mat-icon>
+        </button>
+        }
+      </div>
+    </div>
+    }
+  </div>
+</section>

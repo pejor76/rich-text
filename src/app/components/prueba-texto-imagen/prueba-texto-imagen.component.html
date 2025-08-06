@@ -1,11 +1,34 @@
 <section [formGroup]="form">
-    <quill-editor [formControlName]="'contenido'" [maxLength]="10" [required]="true"></quill-editor><!-- <quill-editor ></quill-editor> -->
+    <div class="drag-list" cdkDropList (cdkDropListDropped)="drop($event)">
+        @for (item of form.get("content")?.value; track $index) {
+        <div class="draggable" cdkDrag cdkDragPreviewClass="pointPreview">
+            @if (getFormControl($index, 'text')) {
+            <quill-editor class="editor" cdkDrag [formControl]="getFormControl($index, 'text')" [maxLength]="10"
+                [required]="true"></quill-editor>
+            }
+        </div>
+        }
+    </div>
     @if (form.get('contenido')?.errors) {
-        <p>Contenido no válido</p>
+    <p>Contenido no válido</p>
     }
+    <button (click)="addImage()">Agregar Imagen</button>
+    <button (click)="addText()">Agregar Texto</button>
+    <button (click)="removeLast()">Eliminar Último Input</button>
     <div>
         <p>Contenido del editor:</p>
         <div [innerHTML]="form.get('contenido')?.value"></div>
-        <button >Guardar</button>
+        <button (click)="showInfo()">Guardar</button>
     </div>
+
+    <h1> Previsualizacion del contenido</h1>
+    <!-- <div class="preview-container">
+        @for (item of contentType; track $index) {
+        @if (getFormControl($index, 'text')) {
+        <div [innerHTML]="getFormControl($index, 'text').value"></div>
+        }@else if (getFormControl($index, 'url').value) {
+        <img [src]="getFormControl($index, 'url').value" alt="Imagen" />
+        }
+        }
+    </div> -->
 </section>

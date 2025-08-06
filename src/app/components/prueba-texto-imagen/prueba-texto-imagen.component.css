@@ -1,0 +1,52 @@
+section {
+    padding: 10px;
+}
+
+.drag-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding-right: 10px;
+    flex: 1;
+}
+
+.draggable {
+    position: relative;
+    display: flex;
+    cursor: move;
+}
+
+.image-container {
+    position: relative;
+    width: 600px;
+    height: 100%;
+    z-index: 1;
+}
+
+.editor {
+    z-index: 2;
+    height: 100%;
+}
+
+.pointPreview {
+    opacity: 1;
+    overflow: hidden;
+    background-color: red;
+
+    &::after {
+        content: none;
+
+    }
+}
+
+.cdk-drag-placeholder {
+    filter: opacity(0.5);
+    background-color: red;
+
+
+    &::after {
+        content: none !important;
+    }
+}
