@@ -12,6 +12,13 @@ import { QuillEditorComponent } from 'ngx-quill';
 import { FileInputFormComponent } from '../file-input-form/file-input-form.component';
 import { CdkDragDrop, DragDropModule } from '@angular/cdk/drag-drop';
 import { MatIcon } from '@angular/material/icon';
+import {
+  Editor,
+  Toolbar,
+  NgxEditorMenuComponent,
+  NgxEditorComponent,
+} from 'ngx-editor';
+import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-prueba-texto-imagen',
@@ -22,27 +29,37 @@ import { MatIcon } from '@angular/material/icon';
     ReactiveFormsModule,
     FileInputFormComponent,
     DragDropModule,
-    MatIcon
-],
+    MatIcon,
+    NgxEditorMenuComponent,
+    NgxEditorComponent,
+  ],
   templateUrl: './prueba-texto-imagen.component.html',
   styleUrl: './prueba-texto-imagen.component.css',
 })
 export class PruebaTextoImagenComponent {
   form: FormGroup;
-  contentType: Number[] = []; // 0: text, 1: image
+  editor: Editor[] = [];
+  toolbar: Toolbar = [
+    ['bold', 'italic', 'underline'],
+    ['ordered_list', 'bullet_list'],
+    ['align_left', 'align_center', 'align_right', 'align_justify'],
+    ['text_color', 'background_color'],
+    ['link'],
+    ['undo', 'redo']
+  ];
 
-  constructor(protected readonly validatorsService: ValidatorsService) {
+  constructor(protected readonly validatorsService: ValidatorsService, private sanitizer: DomSanitizer) {
     this.form = new FormGroup({
       content: new FormArray([]),
     });
   }
 
   ngOnInit() {
+    this.editor.push(new Editor());
     this.addText();
   }
 
   addText() {
-    this.contentType.push(0);
     const content = this.form.get('content') as FormArray;
 
     content.push(
@@ -53,6 +70,7 @@ export class PruebaTextoImagenComponent {
         ]),
       })
     );
+    this.editor.push(new Editor());
   }
 
   addImage() {
@@ -67,7 +85,7 @@ export class PruebaTextoImagenComponent {
         { validators: this.validatorsService.requireCoverImageValidator() }
       )
     );
-    this.contentType.push(1);
+    this.editor.push(new Editor());
   }
 
   showInfo() {
@@ -76,9 +94,10 @@ export class PruebaTextoImagenComponent {
 
   removeLast() {
     const content = this.form.get('content') as FormArray;
-    this.contentType.pop();
     if (content.length > 0) {
+      const lastElement = content.at(content.length - 1);
       content.removeAt(content.length - 1);
+      this.editor.pop();
     }
   }
 
@@ -90,6 +109,14 @@ export class PruebaTextoImagenComponent {
   getFormGroup(index: number): FormGroup {
     const content = this.form.get('content') as FormArray;
     return content.at(index) as FormGroup;
+  }
+
+  getTextSanitized(index: number): SafeHtml {
+    const control = this.getFormControl(index, 'text');
+    const htmlSnippet = control ? control.value : '';
+    const trustedHtml = this.sanitizer.bypassSecurityTrustHtml(htmlSnippet);
+
+    return trustedHtml;
   }
 
   drop(event: CdkDragDrop<string[]>) {

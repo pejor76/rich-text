@@ -24,6 +24,7 @@
     "@angular/router": "^20.1.4",
     "@angular/ssr": "^20.1.4",
     "express": "^4.18.2",
+    "ngx-editor": "^19.0.0-beta.1",
     "ngx-quill": "^28.0.1",
     "node": "^22.18.0",
     "quill": "^2.0.3",

@@ -18,10 +18,13 @@ section {
 .preview-container {
   width: 50%;
   height: 100%;
-  overflow-y: auto;
   padding-right: 10px;
+ display: block;           /* Asegura que ocupe todo el ancho disponible */
+  white-space: normal;      /* ✅ Permite saltos de línea */
+  word-break: normal;       /* ✅ No parte palabras a la fuerza */
+  overflow-wrap: normal;    /* ✅ Solo parte si es necesario y hay espacio */
 
-  img{
+  img {
     width: 100%;
     height: auto;
     max-height: 100%;
@@ -67,4 +70,10 @@ section {
   &::after {
     content: none !important;
   }
+}
+
+.NgxEditor__Wrapper{
+    position: relative;
+    width: 100%;
+    height: 100%;
 }

@@ -5,8 +5,13 @@
             <div class="draggable" cdkDrag cdkDragPreviewClass="pointPreview">
                 <mat-icon cdkDragHandle class="drag-handle">drag_handle</mat-icon>
                 @if (getFormControl($index, 'text')) {
-                <quill-editor class="editor" [formControl]="getFormControl($index, 'text')"
-                    [required]="true"></quill-editor>
+                <!-- <quill-editor class="editor" [formControl]="getFormControl($index, 'text')"
+                    [required]="true"></quill-editor> -->
+                <div class="NgxEditor__Wrapper">
+                    <ngx-editor-menu [editor]="editor[$index]" [toolbar]="toolbar"> </ngx-editor-menu>
+                    <ngx-editor [editor]="editor[$index]"
+                        [placeholder]="'Type here...'"  [formControl]="getFormControl($index, 'text')"></ngx-editor>
+                </div>
                 }@else {
                 <app-file-input-form [form]="getFormGroup($index)"></app-file-input-form>
                 }
@@ -14,9 +19,9 @@
             }
         </div>
         <div class="preview-container">
-            @for (item of contentType; track $index) {
+            @for (item of form.get("content")?.value; track $index) {
             @if (getFormControl($index, 'text')) {
-            <div [innerHTML]="getFormControl($index, 'text').value"></div>
+            <div [innerHTML]="getTextSanitized($index)"></div>
             }@else if (getFormControl($index, 'url').value) {
             <img [src]="getFormControl($index, 'url').value" alt="Imagen" />
             }
