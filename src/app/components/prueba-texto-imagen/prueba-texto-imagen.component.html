@@ -1,15 +1,29 @@
 <section [formGroup]="form">
-    <div class="drag-list" cdkDropList (cdkDropListDropped)="drop($event)">
-        @for (item of form.get("content")?.value; track $index) {
-        <div class="draggable" cdkDrag cdkDragPreviewClass="pointPreview">
-            @if (getFormControl($index, 'text')) {
-            <quill-editor class="editor" cdkDrag [formControl]="getFormControl($index, 'text')" [maxLength]="10"
-                [required]="true"></quill-editor>
+    <div class="full-container">
+        <div class="drag-list" cdkDropList (cdkDropListDropped)="drop($event)">
+            @for (item of form.get("content")?.value; track $index) {
+            <div class="draggable" cdkDrag cdkDragPreviewClass="pointPreview">
+                <mat-icon cdkDragHandle class="drag-handle">drag_handle</mat-icon>
+                @if (getFormControl($index, 'text')) {
+                <quill-editor class="editor" [formControl]="getFormControl($index, 'text')"
+                    [required]="true"></quill-editor>
+                }@else {
+                <app-file-input-form [form]="getFormGroup($index)"></app-file-input-form>
+                }
+            </div>
             }
         </div>
-        }
+        <div class="preview-container">
+            @for (item of contentType; track $index) {
+            @if (getFormControl($index, 'text')) {
+            <div [innerHTML]="getFormControl($index, 'text').value"></div>
+            }@else if (getFormControl($index, 'url').value) {
+            <img [src]="getFormControl($index, 'url').value" alt="Imagen" />
+            }
+            }
+        </div>
     </div>
-    @if (form.get('contenido')?.errors) {
+    @if (form.get('content')?.errors) {
     <p>Contenido no válido</p>
     }
     <button (click)="addImage()">Agregar Imagen</button>
@@ -21,14 +35,5 @@
         <button (click)="showInfo()">Guardar</button>
     </div>
 
-    <h1> Previsualizacion del contenido</h1>
-    <!-- <div class="preview-container">
-        @for (item of contentType; track $index) {
-        @if (getFormControl($index, 'text')) {
-        <div [innerHTML]="getFormControl($index, 'text').value"></div>
-        }@else if (getFormControl($index, 'url').value) {
-        <img [src]="getFormControl($index, 'url').value" alt="Imagen" />
-        }
-        }
-    </div> -->
+    <!-- <h1> Previsualizacion del contenido</h1> -->
 </section>

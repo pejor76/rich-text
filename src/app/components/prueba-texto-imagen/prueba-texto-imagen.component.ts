@@ -1,16 +1,31 @@
 import { Component } from '@angular/core';
-import { FormArray, FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import {
+  FormArray,
+  FormControl,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
 import { ValidatorsService } from '../validator/validators.service';
 import { QuillEditorComponent } from 'ngx-quill';
-import { FileInputFormComponent } from "../file-input-form/file-input-form.component";
+import { FileInputFormComponent } from '../file-input-form/file-input-form.component';
 import { CdkDragDrop, DragDropModule } from '@angular/cdk/drag-drop';
+import { MatIcon } from '@angular/material/icon';
 
 @Component({
   selector: 'app-prueba-texto-imagen',
   standalone: true,
-  imports: [QuillEditorComponent, FormsModule, ReactiveFormsModule, FileInputFormComponent, DragDropModule],
+  imports: [
+    QuillEditorComponent,
+    FormsModule,
+    ReactiveFormsModule,
+    FileInputFormComponent,
+    DragDropModule,
+    MatIcon
+],
   templateUrl: './prueba-texto-imagen.component.html',
-  styleUrl: './prueba-texto-imagen.component.css'
+  styleUrl: './prueba-texto-imagen.component.css',
 })
 export class PruebaTextoImagenComponent {
   form: FormGroup;
@@ -18,12 +33,8 @@ export class PruebaTextoImagenComponent {
 
   constructor(protected readonly validatorsService: ValidatorsService) {
     this.form = new FormGroup({
-      contenido: new FormControl('', [
-        Validators.required,
-      ]),
       content: new FormArray([]),
     });
-    console.log(this.form.get('contenido')?.value);
   }
 
   ngOnInit() {
@@ -36,25 +47,31 @@ export class PruebaTextoImagenComponent {
 
     content.push(
       new FormGroup({
-        text: new FormControl('', [Validators.required, this.validatorsService.xss]),
-      }));
+        text: new FormControl('', [
+          Validators.required,
+          this.validatorsService.xss,
+        ]),
+      })
+    );
   }
 
   addImage() {
     const content = this.form.get('content') as FormArray;
 
     content.push(
-      new FormGroup({
-        file: new FormControl(null, []),
-        url: new FormControl('', [Validators.required]),
-      },
-        { validators: this.validatorsService.requireCoverImageValidator() }));
+      new FormGroup(
+        {
+          file: new FormControl(null, []),
+          url: new FormControl('', [Validators.required]),
+        },
+        { validators: this.validatorsService.requireCoverImageValidator() }
+      )
+    );
     this.contentType.push(1);
-
   }
 
   showInfo() {
-    console.log(this.form.get("content")?.value);
+    console.log(this.form.get('content')?.value);
   }
 
   removeLast() {
@@ -75,18 +92,16 @@ export class PruebaTextoImagenComponent {
     return content.at(index) as FormGroup;
   }
 
-
   drop(event: CdkDragDrop<string[]>) {
-    // const itineraryArray = this.form.get('itinerary') as FormArray;
-    // // Intercambia los elementos en contentType
+    const itineraryArray = this.form.get('content') as FormArray;
+    // Intercambia los elementos en contentType
 
-    // // Intercambia los elementos en el FormArray
-    // const previousIndex = event.previousIndex;
-    // const currentIndex = event.currentIndex;
-    // const item = itineraryArray.at(previousIndex);
-    // itineraryArray.removeAt(previousIndex);
-    // itineraryArray.insert(currentIndex, item);
+    // Intercambia los elementos en el FormArray
+    const previousIndex = event.previousIndex;
+    const currentIndex = event.currentIndex;
 
-    console.log('Dropped event:', event);
+    const item = itineraryArray.at(previousIndex);
+    itineraryArray.removeAt(previousIndex);
+    itineraryArray.insert(currentIndex, item);
   }
 }

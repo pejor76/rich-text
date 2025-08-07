@@ -6,7 +6,7 @@ import { PruebaTextoImagenComponent } from "./components/prueba-texto-imagen/pru
 @Component({
     selector: 'app-root',
     standalone: true,
-    imports: [RouterOutlet, PruebaTextoComponent, PruebaTextoImagenComponent],
+    imports: [PruebaTextoImagenComponent],
     templateUrl: './app.component.html',
     styleUrl: './app.component.css'
 })
